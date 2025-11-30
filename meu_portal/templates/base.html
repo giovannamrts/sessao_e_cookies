@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portal OO - {{ title if title else "Portal" }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body class="{{ 'tema-escuro' if current_theme == 'escuro' else 'tema-claro' }}">
+  <header class="topbar">
+    <div class="container">
+      <h1><a href="{{ url_for('index') }}">Portal OO</a></h1>
+      <nav>
+        {% if current_user %}
+          <span>Olá, <strong>{{ current_user }}</strong></span>
+          <span> | Visitas: {{ views }}</span>
+          <a href="{{ url_for('logout') }}">Logout</a>
+         
+          {% if current_theme == 'claro' %}
+            <a href="{{ url_for('set_theme', theme='escuro') }}">Tema Escuro</a>
+          {% else %}
+            <a href="{{ url_for('set_theme', theme='claro') }}">Tema Claro</a>
+          {% endif %}
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="container">
+    <p>Portal de exemplo - Orientação a Objetos</p>
+  </footer>
+</body>
+</html>

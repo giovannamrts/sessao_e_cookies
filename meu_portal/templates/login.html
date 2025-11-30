@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Login</h2>
+  {% if error %}
+    <p class="error">{{ error }}</p>
+  {% endif %}
+  <form method="post" action="{{ url_for('login') }}">
+    <label>Usuário:
+      <input type="text" name="username" required>
+    </label>
+    <br>
+    <label>Senha:
+      <input type="password" name="password" required>
+    </label>
+    <br>
+    <button type="submit">Entrar</button>
+  </form>
+  <p>Usuário de teste: <code>aluno</code> / Senha: <code>senha123</code></p>
+{% endblock %}

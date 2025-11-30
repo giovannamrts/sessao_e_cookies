@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Boas-vindas</h2>
+  <p>Bem-vindo, <strong>{{ current_user }}</strong>!</p>
+  <p>Esta página foi acessada <strong>{{ views }}</strong> vezes nesta sessão.</p>
+
+  <section>
+    <h3>Notícias</h3>
+    <div class="filtros">
+      <a href="{{ url_for('index') }}">Todas</a>
+      {% for cat in categorias %}
+        <a href="{{ url_for('index') }}?categoria={{ cat }}" class="{{ 'ativo' if selected == cat else '' }}">{{ cat }}</a>
+      {% endfor %}
+    </div>
+
+    <ul class="lista-noticias">
+      {% for n in noticias %}
+        <li>
+          <a href="{{ url_for('noticia', noticia_id=n.id) }}">{{ n.titulo }}</a>
+          <small>({{ n.categoria }})</small>
+        </li>
+      {% else %}
+        <li>Nenhuma notícia encontrada.</li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endblock %}
